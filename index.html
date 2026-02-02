@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BatchQuery Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-title">
+        <img src="logo.png" alt="BatchQuery logo" class="logo" />
+        <h1>BatchQuery Chatbot for Image Analysis</h1>
+      </div>
+
+      <!-- Reset Button -->
+      <button id="resetBtn" class="btn btn-secondary" type="button">
+        Reset
+      </button>
+    </header>
+
+    <main class="container">
+      <!-- Upload Area -->
+      <section class="card">
+        <h2 class="card-title">Upload product images (up to 4)</h2>
+        <p class="muted">Drag & drop below, or click “Choose files”.</p>
+        <!-- Displays error or warning messages dynamically (updated by JS) -->
+        <div id="errorBox" class="error-box" aria-live="polite"></div>
+
+        <!-- Drop area + Choose Button with tooltip -->
+        <div id="dropzone" class="drop" tabindex="0">
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+          <div class="tooltip-wrapper">
+            <button id="chooseBtn" class="btn" type="button">
+              Choose files
+            </button>
+            <span class="tooltip-text">Upload at least 1 image to begin</span>
+          </div>
+        </div>
+        <!-- Preview uploaded images -->
+        <div
+          id="preview"
+          class="thumb-grid"
+          aria-label="Selected image previews"
+        ></div>
+      </section>
+
+      <!-- Ask box -->
+      <section class="card">
+        <label class="muted" for="question">Your question</label>
+        <div class="ask-row">
+          <textarea
+            id="question"
+            placeholder="Example: Are these product photos consistent in lighting?"
+            rows="3"
+          ></textarea>
+          <!-- Ask button with tooltip -->
+          <div class="tooltip-wrapper">
+            <button
+              id="askBtn"
+              class="btn"
+              type="button"
+              disabled
+              title="Upload at least one image to ask a question"
+            >
+              Ask All (0)
+            </button>
+            <span class="tooltip-text">Enter a question first</span>
+          </div>
+        </div>
+        <p class="muted">
+          Ask a question to analyze every uploaded image simultaneously.
+        </p>
+      </section>
+
+      <!-- Results Area -->
+      <section>
+        <h3 class="section-title">Results</h3>
+        <div id="threads" class="threads"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer muted">Built by Abigail Galung</footer>
+    </main>
+
+    <!-- Confimation message on 'x' button -->
+    <div id="removeModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <p id="removeModalText">Are you sure you want to remove this image?</p>
+        <div class="modal-actions">
+          <button id="removeNo" class="btn btn-secondary">Cancel</button>
+          <button id="removeYes" class="btn">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confimation message on reset button -->
+    <div id="confirmModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <p>Are you sure you want to reset all images and messages?</p>
+        <div class="modal-actions">
+          <button id="confirmNo" class="btn btn-secondary">Cancel</button>
+          <button id="confirmYes" class="btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

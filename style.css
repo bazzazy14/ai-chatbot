@@ -1,0 +1,422 @@
+:root {
+  --bg: #f8f5f0;
+  --card: #ffffff;
+  --text: #3b2f2f;
+  --muted: #6b5e5e;
+  --border: #e8ddd1;
+  --accent: #7b4b27;
+  --accent-2: #9c6644;
+  --radius: 14px;
+  --shadow: 0 2px 8px rgba(60, 40, 20, 0.08);
+}
+
+/* Global setup: ensures padding/border are included in element width & height for consistent layouts */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.app-header h1 {
+  font-size: 18px;
+  margin: 0;
+  color: var(--accent);
+}
+
+/* Layout of entire interface */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Cards: upload, ask white background and some shadow */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.card-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.muted {
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+.btn:hover {
+  background: var(--accent-2);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: #f3ede7;
+}
+
+/* Tooltip */
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+.tooltip-text {
+  visibility: hidden;
+  background-color: #3b2f2f;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 13px;
+  pointer-events: none;
+}
+.tooltip-wrapper:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+/* Small arrow under tooltip */
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: #3b2f2f transparent transparent transparent;
+}
+
+/* Dropzone (same width as textarea, left-aligned) */
+.drop {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%; /* match textarea width */
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fffaf4;
+  color: var(--muted);
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.drop.drag {
+  border-color: var(--accent-2);
+  background: #f7eee6;
+}
+
+/* Error box */
+.error-box .alert {
+  background: #fef2f2;
+  color: #7b3f3f;
+  border: 1px solid #fbcfcf;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* Thumbnails */
+.thumb-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+.thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.thumb img {
+  width: 100%;
+  height: clamp(140px, 22vw, 200px);
+  object-fit: contain;
+  background-color: #f8f5f0;
+  display: block;
+  border-radius: 8px;
+}
+/* Placeholder for images that fail to preview */
+.thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(140px, 22vw, 200px);
+  background: #fef2f2;
+  color: #7b3f3f;
+  font-size: 13px;
+  border-radius: 10px;
+  border: 1px dashed #fbcfcf;
+}
+.thumb figcaption {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  background: #f9f6f3;
+}
+.thumb .remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+.thumb .remove:hover {
+  background: #f9f3ef;
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+/* Ask area */
+.ask-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  border: 1px solid #e0d5c8;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(123, 75, 39, 0.1);
+}
+
+/* Threads/Results */
+.thread {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+/* Grid: 1 col on mobile, 2 cols on tablet */
+.threads {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 700px) {
+  .threads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.thread-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background-color: #f8f5f0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.thread-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.thread-status {
+  font-size: 12px;
+  color: #a07b58;
+}
+/* Small loading spinner */
+.thread-status[data-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  border: 2px solid #e0d5c8;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.thread-messages {
+  max-height: 280px;
+  overflow: auto;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Chat messages inside threads */
+.bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  margin: 6px 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.user-bubble {
+  background: var(--accent);
+  color: #fff;
+  margin-left: auto;
+}
+.ai-bubble {
+  background: #f5eee8;
+  color: var(--text);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin: 30px 0 40px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Confirmation Dialog for Reset and 'x' button */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.modal-overlay:not(.hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 30px;
+  text-align: center;
+  max-width: 380px;
+  animation: popIn 0.2s ease;
+}
+.modal-box p {
+  margin-bottom: 18px;
+  color: var(--text);
+  font-size: 15px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+@keyframes popIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.hidden {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .btn {
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+  .thread-messages {
+    max-height: 240px;
+  }
+}
+/* Make ask area stack nicely on narrow screens */
+@media (max-width: 640px) {
+  .ask-row {
+    flex-direction: column;
+  }
+  .ask-row .btn {
+    align-self: flex-end;
+  }
+}
